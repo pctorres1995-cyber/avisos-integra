@@ -8,6 +8,9 @@ Só recebe quem tocou em **🔔 ativar avisos** no app, no próprio celular.
 
 ## Configuração (uma vez só)
 
+> **Atalho:** o assistente `configurar_github.ps1` faz as etapas 3 e 4 sozinho (envio, segredo, regras e teste):
+> `powershell -ExecutionPolicy Bypass -File "C:\Users\PauloCesarTorresdeFr\Desktop\CLAUDE\avisos_push\configurar_github.ps1"`
+
 ### 1. Chave pública dos avisos (VAPID) — Console do Firebase
 1. https://console.firebase.google.com → projeto **integra-1a1-1b1** → ⚙️ **Configurações do projeto** → aba **Cloud Messaging**.
 2. Em **Configuração da Web → Certificados push da Web**, clique em **Gerar par de chaves**.
