@@ -1,0 +1,116 @@
+[
+ {
+  "email": "paulo.freitas@tpf-engecorps.com.br",
+  "nome": "Paulo Freitas",
+  "escala": "",
+  "resumo": true
+ },
+ {
+  "email": "marcos.lambel@tpf-engecorps.com.br",
+  "nome": "Marcos Lambel",
+  "escala": "",
+  "resumo": false
+ },
+ {
+  "email": "filipe.silva@tpf-engecorps.com.br",
+  "nome": "Filipe da Silva Souza",
+  "escala": "",
+  "resumo": true
+ },
+ {
+  "email": "allan.soares@tpf-engecorps.com.br",
+  "nome": "Allan Silas Campioni Soares",
+  "escala": "seg-sex",
+  "resumo": false
+ },
+ {
+  "email": "thiago.santos@tpf-engecorps.com.br",
+  "nome": "Thiago Caetano Ferreira",
+  "escala": "seg-sex",
+  "resumo": false
+ },
+ {
+  "email": "maria.mendes@tpf-engecorps.com.br",
+  "nome": "Maria Clara Lopes Mendes",
+  "escala": "seg-sex",
+  "resumo": false
+ },
+ {
+  "email": "marco.medici@tpf-engecorps.com.br",
+  "nome": "Marco Aurélio Lopes Medici",
+  "escala": "seg-sex",
+  "resumo": false
+ },
+ {
+  "email": "bruno.acraini@tpf-engecorps.com.br",
+  "nome": "Bruno Aquino Acraini",
+  "escala": "seg-sex",
+  "resumo": false
+ },
+ {
+  "email": "kauan.lima@tpf-engecorps.com.br",
+  "nome": "Kauan Santos de Andrade Lima",
+  "escala": "ter-sab",
+  "resumo": false
+ },
+ {
+  "email": "ronaldo.santos@tpf-engecorps.com.br",
+  "nome": "Ronaldo Santos Oliveira",
+  "escala": "ter-sab",
+  "resumo": false
+ },
+ {
+  "email": "joao.lima@tpf-engecorps.com.br",
+  "nome": "João Victor de Oliveira Lima",
+  "escala": "seg-sex",
+  "resumo": false
+ },
+ {
+  "email": "carlos.eduardo@tpf-engecorps.com.br",
+  "nome": "Carlos Eduardo Vicente dos Santos",
+  "escala": "ter-sab",
+  "resumo": false
+ },
+ {
+  "email": "lucas.saraira@tpf-engecorps.com.br",
+  "nome": "Lucas Felipe Saraiva da Silva",
+  "escala": "seg-sex",
+  "resumo": false
+ },
+ {
+  "email": "helione.santos@tpf-engecorps.com.br",
+  "nome": "Helione Alves dos Santos",
+  "escala": "seg-sex",
+  "resumo": false
+ },
+ {
+  "email": "murillo.portao@tpf-engecorps.com.br",
+  "nome": "Murillo Araújo Portão",
+  "escala": "seg-sex",
+  "resumo": false
+ },
+ {
+  "email": "janderson.souza@tpf-engecorps.com.br",
+  "nome": "Janderson Mendes de Sousa",
+  "escala": "ter-sab",
+  "resumo": false
+ },
+ {
+  "email": "nathalia.santos@tpf-engecorps.com.br",
+  "nome": "Nathalia Cristina Vaz dos Santos",
+  "escala": "",
+  "resumo": true
+ },
+ {
+  "email": "david.santos@tpf-engecorps.com.br",
+  "nome": "David Santos",
+  "escala": "",
+  "resumo": false
+ },
+ {
+  "email": "rogerio.oliveira@tpf-engecorps.com.br",
+  "nome": "Rogério Oliveira",
+  "escala": "",
+  "resumo": false
+ }
+]

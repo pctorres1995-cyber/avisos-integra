@@ -1,0 +1,5 @@
+node_modules/
+# chave da conta de serviço: NUNCA no repositório (vai como segredo FIREBASE_SA no GitHub)
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+chave*.json

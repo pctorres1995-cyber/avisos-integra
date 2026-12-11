@@ -1,0 +1,7 @@
+{
+  "name": "avisos-integra",
+  "private": true,
+  "description": "Robô de avisos no celular do App Integra (GitHub Actions)",
+  "scripts": { "teste": "node teste_logica.js" },
+  "dependencies": { "firebase-admin": "^13.0.0" }
+}

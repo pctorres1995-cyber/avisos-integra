@@ -1,0 +1,37 @@
+name: Avisos de lançamento (App Integra)
+
+on:
+  schedule:
+    # horário do GitHub é UTC; São Paulo = UTC-3 (sem horário de verão)
+    - cron: "0 17 * * 1-6"   # 14h — aviso a cada fiscal que ainda não lançou
+    - cron: "0 19 * * 1-6"   # 16h — resumo para a coordenação
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "fiscais ou resumo"
+        required: true
+        default: "fiscais"
+      teste:
+        description: "Só mostrar (não enviar)?"
+        type: boolean
+        default: true
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --omit=dev --no-audit --no-fund
+      - name: Enviar avisos
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODO="${{ inputs.modo }}"; EXTRA=""; [ "${{ inputs.teste }}" = "true" ] && EXTRA="--teste"
+          elif [ "${{ github.event.schedule }}" = "0 19 * * 1-6" ]; then MODO=resumo; EXTRA=""
+          else MODO=fiscais; EXTRA=""; fi
+          node enviar_avisos.js "$MODO" $EXTRA
