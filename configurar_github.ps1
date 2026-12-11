@@ -1,7 +1,7 @@
 ﻿# Assistente de configuração dos avisos no celular (App Integra)
 # Como rodar (no Terminal do app ou no PowerShell):
 #   powershell -ExecutionPolicy Bypass -File "C:\Users\PauloCesarTorresdeFr\Desktop\CLAUDE\avisos_push\configurar_github.ps1"
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"   # o git escreve mensagens normais no canal de erro
 $pasta = "C:\Users\PauloCesarTorresdeFr\Desktop\CLAUDE\avisos_push"
 $hosting = "C:\Users\PauloCesarTorresdeFr\Desktop\CLAUDE\Painel TV\firebase_hosting"
 Set-Location $pasta
@@ -23,17 +23,21 @@ $usuario = ($url -split '/')[3]
 Write-Host "  OK! Usuário do GitHub: $usuario" -ForegroundColor Green
 
 Titulo "ETAPA 2 de 4 - Enviar os arquivos do robô para o GitHub"
-$tem = git remote 2>$null
-if ($tem -contains "origin") { git remote set-url origin "$url.git" } else { git remote add origin "$url.git" }
-Write-Host "  Enviando... Se abrir uma janela do GitHub pedindo login:"
-Write-Host "  clique em 'Sign in with your browser' e depois em 'Authorize' no navegador." -ForegroundColor Yellow
-git push -u origin main 2>&1 | Out-Host
-if ($LASTEXITCODE -ne 0) {
-  Write-Host "  O repositório já tinha arquivos (ex.: README). Juntando e enviando de novo..." -ForegroundColor Yellow
-  git pull origin main --allow-unrelated-histories --no-edit 2>&1 | Out-Host
-  git push -u origin main 2>&1 | Out-Host
+$tem = (cmd /c "git remote 2>nul") -split "`n"
+if ($tem -contains "origin") { cmd /c "git remote set-url origin $url.git" } else { cmd /c "git remote add origin $url.git" }
+function JaEnviado { $l = (cmd /c "git rev-parse HEAD").Trim(); $r = (cmd /c "git ls-remote origin refs/heads/main 2>nul") -split "\s" | Select-Object -First 1; return ($r -and $l -eq $r) }
+if (JaEnviado) { Write-Host "  Os arquivos já estão no GitHub (envio anterior deu certo). Seguindo..." -ForegroundColor Green }
+else {
+  Write-Host "  Enviando... Se abrir uma janela do GitHub pedindo login:"
+  Write-Host "  clique em 'Sign in with your browser' e depois em 'Authorize' no navegador." -ForegroundColor Yellow
+  cmd /c "git push -u origin main 2>&1" | Out-Host
+  if (-not (JaEnviado)) {
+    Write-Host "  O repositório já tinha arquivos (ex.: README). Juntando e enviando de novo..." -ForegroundColor Yellow
+    cmd /c "git pull origin main --allow-unrelated-histories --no-edit 2>&1" | Out-Host
+    cmd /c "git push -u origin main 2>&1" | Out-Host
+  }
+  if (-not (JaEnviado)) { Write-Host "  Não foi possível enviar. Avise o Claude (ele lê este Terminal)." -ForegroundColor Red; Pausa "Para fechar"; exit 1 }
 }
-if ($LASTEXITCODE -ne 0) { Write-Host "  Não foi possível enviar. Copie as mensagens acima e mande para o Claude." -ForegroundColor Red; exit 1 }
 Write-Host "  Arquivos enviados com sucesso!" -ForegroundColor Green
 
 Titulo "ETAPA 3 de 4 - Guardar a chave secreta no GitHub (FIREBASE_SA)"
@@ -65,7 +69,7 @@ if ($r -match '^[sS]') {
 Titulo "ETAPA 4 de 4 - Publicar as regras do banco e testar"
 Write-Host "  Publicando as regras do banco (necessárias para salvar o celular de cada fiscal)..."
 Push-Location $hosting
-npx --yes firebase-tools deploy --only hosting,firestore:rules --project integra-1a1-1b1 2>&1 | Out-Host
+cmd /c "npx --yes firebase-tools deploy --only hosting,firestore:rules --project integra-1a1-1b1 2>&1" | Out-Host
 Pop-Location
 Write-Host ""
 Write-Host "  Vou abrir a página de teste do robô no GitHub. Nela:"
