@@ -1,5 +1,5 @@
 // Teste da regra de envio sem banco e sem enviar nada: node teste_logica.js
-const { mensagens, trabalhaNoDia, ehDoFiscal, hojeSP } = require("./enviar_avisos");
+const { mensagens, trabalhaNoDia, ehDoFiscal, hojeSP, feriado } = require("./enviar_avisos");
 const assert = require("assert");
 const eq = [
   { email: "a@x", nome: "Allan Silas Campioni Soares", escala: "seg-sex", resumo: false },
@@ -24,4 +24,9 @@ assert.deepEqual(r.out.map(m => m.email), ["p@x"]); assert.ok(r.out[0].body.star
 // todos lançaram → nada
 assert.equal(mensagens("resumo", eq, [{ fiscal: "Allan" }, { fiscal: "Thiago Ferreira" }, { fiscal: "Kauan Lima" }], "2026-12-10").out.length, 0);
 assert.match(hojeSP(new Date("2026-12-12T02:00:00Z")), /^2026-12-11$/); // 23h de 11/12 em SP
-console.log("OK — regra de envio conferida (8 casos)");
+// feriados
+assert.equal(feriado("2026-12-25"), true); assert.equal(feriado("2026-04-03"), true);   // Sexta Santa 2026
+assert.equal(feriado("2026-06-04"), true); assert.equal(feriado("2027-02-09"), true);   // Corpus Christi 2026, Carnaval 2027
+assert.equal(feriado("2026-12-14"), false); assert.equal(trabalhaNoDia("seg-sex", "2026-11-20"), false);
+assert.equal(mensagens("fiscais", eq, [], "2026-12-25").out.length, 0);
+console.log("OK — regra de envio conferida (15 casos, com feriados)");
