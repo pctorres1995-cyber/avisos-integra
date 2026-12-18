@@ -50,3 +50,10 @@ cd "C:\Users\PauloCesarTorresdeFr\Desktop\CLAUDE\avisos_push"; git add -A; git c
 - Feriados não são considerados (o aviso sai normalmente).
 - Custo: o repositório privado usa ~1 min por execução — bem abaixo dos 2.000 min/mês grátis do GitHub.
 - Teste da regra sem enviar nada: `node teste_logica.js`.
+
+## Backup diário e uso do banco (desde 18/12/2026)
+- Robô `backup_uso.js`, workflow "Backup diário e uso do banco" (`.github/workflows/backup.yml`): roda todo dia às 03h.
+- Copia todas as coleções **sem as fotos** para `backup_AAAA-MM-DD.json.gz`. O arquivo fica 30 dias em Actions → execução do dia → **Artifacts**.
+- Conta os documentos de cada coleção (fotos inclusive), estima o espaço usado e grava em `sistema/uso`. O admin vê o quadro em Gerencial → "📦 Uso do banco e backup" e recebe aviso no app acima de 70% do limite gratuito (1 GB) ou se o backup parar por mais de 2 dias.
+- Teste local sem banco: `node backup_uso.js --simular`.
+- Para restaurar: baixar o artifact, descompactar (`.gz`) e reenviar os documentos com um script — pedir ao Claude.
